@@ -1,0 +1,10 @@
+resultados/
+*.pcap
+*.log
+*.csv
+*.mp4
+*.pdf
+__pycache__/
+*.pyc
+.env
+Thumbs.db
