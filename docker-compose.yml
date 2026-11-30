@@ -1,0 +1,38 @@
+services:
+  srs:
+    image: ossrs/srs:5
+    container_name: t3-srs
+    command: ["./objs/srs", "-c", "conf/t3.conf"]
+    volumes:
+      - ./srs/t3.conf:/usr/local/srs/conf/t3.conf:ro
+      - ./resultados:/logs
+    networks:
+      lab:
+        ipv4_address: 172.18.0.2
+
+  cliente:
+    build: ./cliente
+    container_name: t3-cliente
+    command: ["sleep", "infinity"]
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    depends_on:
+      - srs
+    volumes:
+      - ./cliente:/lab/cliente
+      - ./Campos_validos:/lab/Campos_validos
+      - ./Cotas_reproduccion:/lab/Cotas_reproduccion
+      - ./Buscar_cotas_60s:/lab/Buscar_cotas_60s
+      - ./resultados:/lab/resultados
+    networks:
+      lab:
+        ipv4_address: 172.18.0.3
+
+networks:
+  lab:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
